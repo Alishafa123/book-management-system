@@ -4,7 +4,6 @@ import { AppService } from './app.service';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { Book } from './books/book.model';
 import { Author } from './authors/author.model';
-import { UsersModule } from './users/users.module';
 import { BooksController } from './books/books.controller';
 import { BooksService } from './books/books.service';
 import { AuthorsService } from './authors/authors.service';

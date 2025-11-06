@@ -1,9 +1,14 @@
 # Node dependencies
 node_modules/
 
-# Build output
+# Build output (Nuxt 2 uses .nuxt, Nuxt 3 uses .output)
+.nuxt/
+.output/
 dist/
 build/
+
+# Nitro (Nuxt 3 server build)
+.nitro/
 
 # Environment variables
 .env
@@ -30,13 +35,13 @@ Thumbs.db
 *.tsbuildinfo
 
 # Optional npm cache directory
-.npm
+.npm/
 
-# Coverage directory (e.g. from Jest)
+# Coverage directory (e.g., from Jest or Vitest)
 coverage/
 
 # Lock files (optional, if using one package manager only)
-# Uncomment the one you are not using
+# Uncomment the one you are NOT using
 # package-lock.json
 # yarn.lock
 # pnpm-lock.yaml
@@ -44,3 +49,13 @@ coverage/
 # Temporary files
 tmp/
 temp/
+
+# Static build outputs
+public/
+
+# Nuxt image cache (if using @nuxt/image)
+.cache/
+
+# Misc
+*.log
+*.pid

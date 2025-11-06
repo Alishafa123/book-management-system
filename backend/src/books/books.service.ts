@@ -23,4 +23,20 @@ export class BooksService {
             authorId: createBookDto.authorId,
         } as Book);
     }
+
+    async deleteBook(id: string): Promise<void> {
+        await Book.destroy<Book>({ where: { id } });
+    }
+
+    async updateBook(id: string, updateBookDto: CreateBookDto): Promise<Book> {
+        const book = await Book.findByPk<Book>(id);
+        if (!book) {
+            throw new NotFoundException('Book not found');
+        }
+        return await book.update({
+            title: updateBookDto.title,
+            year: updateBookDto.year,   
+            authorId: updateBookDto.authorId,
+        }, { where: { id } });
+    }
 }
